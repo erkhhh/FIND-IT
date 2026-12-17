@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find It | Алдсан зүйлээ олоорой</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+:root{
+ --blue:#1769e0;
+ --dark:#142b4b;
+ --light:#f2f7ff;
+ --gray:#718096;
+ --white:#fff;
+}
+body{
+ font-family:Arial,sans-serif;
+ background:#f6f9ff;
+ color:var(--dark);
+}
+button,input,select,textarea{
+ font:inherit;
+}
+button{cursor:pointer}
+header{
+ background:white;
+ padding:17px 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ box-shadow:0 2px 15px #dce5f2;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.logo{
+ font-size:26px;
+ font-weight:900;
+ color:var(--blue);
+}
+nav{
+ display:flex;
+ gap:25px;
+}
+nav a{
+ text-decoration:none;
+ color:#44546a;
+ font-weight:bold;
+}
+nav a:hover{color:var(--blue)}
+.btn{
+ background:var(--blue);
+ color:white;
+ border:none;
+ padding:12px 20px;
+ border-radius:10px;
+ font-weight:bold;
+}
+.btn:hover{background:#0952b9}
+.secondary{
+ background:#e7f0ff;
+ color:var(--blue);
+ border:none;
+ padding:11px 18px;
+ border-radius:10px;
+ font-weight:bold;
+}
+.hero{
+ padding:75px 8%;
+ background:linear-gradient(120deg,#e4efff,#f8fbff);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:30px;
+}
+.hero-content{max-width:600px}
+.hero h1{
+ font-size:clamp(35px,5vw,55px);
+ line-height:1.15;
+ margin-bottom:20px;
+}
+.hero h1 span{color:var(--blue)}
+.hero p{
+ color:var(--gray);
+ line-height:1.8;
+ margin-bottom:25px;
+ font-size:17px;
+}
+.hero-icon{
+ font-size:130px;
+ background:white;
+ width:220px;
+ height:220px;
+ border-radius:35px;
+ display:grid;
+ place-items:center;
+ box-shadow:0 15px 40px #1769e025;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ padding:25px 8%;
+ background:white;
+}
+.stat{
+ text-align:center;
+ padding:15px;
+}
+.stat h2{
+ color:var(--blue);
+ font-size:28px;
+}
+.stat p{
+ color:var(--gray);
+ margin-top:6px;
+}
+.container{
+ max-width:1150px;
+ margin:45px auto;
+ padding:0 20px;
+}
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:22px;
+}
+.section-title h2{font-size:27px}
+.search-area{
+ background:white;
+ padding:20px;
+ border-radius:18px;
+ box-shadow:0 5px 25px #dce5f250;
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr;
+ gap:12px;
+}
+.field{
+ width:100%;
+ padding:14px;
+ border:1px solid #dce4ef;
+ border-radius:10px;
+ outline:none;
+ background:white;
+}
+.field:focus{
+ border-color:var(--blue);
+ box-shadow:0 0 0 3px #1769e018;
+}
+.tabs{
+ display:flex;
+ gap:10px;
+ margin:22px 0;
+ flex-wrap:wrap;
+}
+.tab{
+ border:1px solid #dce4ef;
+ background:white;
+ padding:10px 19px;
+ border-radius:25px;
+ color:#65758b;
+ font-weight:bold;
+}
+.tab.active{
+ background:var(--blue);
+ color:white;
+ border-color:var(--blue);
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+.card{
+ background:white;
+ border-radius:17px;
+ overflow:hidden;
+ box-shadow:0 5px 20px #dce5f270;
+ transition:.25s;
+}
+.card:hover{
+ transform:translateY(-5px);
+ box-shadow:0 12px 30px #1769e025;
+}
+.card-img{
+ height:190px;
+ background:#eaf2ff;
+ display:grid;
+ place-items:center;
+ font-size:65px;
+ position:relative;
+ overflow:hidden;
+}
+.card-img img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+.tag{
+ position:absolute;
+ top:12px;
+ left:12px;
+ padding:7px 12px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
+}
+.lost{background:#fff0e7;color:#d36b27}
+.found{background:#e3f8ed;color:#21834f}
+.card-content{padding:18px}
+.card-content h3{margin-bottom:10px}
+.info{
+ color:var(--gray);
+ font-size:13px;
+ margin:8px 0;
+}
+.description{
+ color:#64748b;
+ font-size:14px;
+ line-height:1.5;
+ margin:12px 0;
+}
+.card-buttons{
+ display:flex;
+ gap:8px;
+ margin-top:15px;
+}
+.card-buttons button{
+ flex:1;
+ padding:10px;
+ border:0;
+ border-radius:8px;
+ font-weight:bold;
+}
+.detail-btn{
+ background:#eaf2ff;
+ color:var(--blue);
+}
+.save-btn{
+ background:#fff0f0;
+ color:#dc5353;
+}
+.empty{
+ grid-column:1/-1;
+ text-align:center;
+ padding:45px;
+ color:var(--gray);
+ background:white;
+ border-radius:15px;
+}
+.form-box{
+ background:white;
+ padding:28px;
+ border-radius:18px;
+ box-shadow:0 5px 25px #dce5f250;
+}
+.form-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+.form-group{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+}
+.form-group label{
+ font-weight:bold;
+ font-size:14px;
+}
+.full{grid-column:1/-1}
+textarea.field{
+ min-height:100px;
+ resize:vertical;
+}
+.form-box button{margin-top:20px}
+footer{
+ margin-top:60px;
+ background:#102c52;
+ color:white;
+ padding:45px 8%;
+ text-align:center;
+}
+footer p{
+ color:#b6c9e3;
+ margin-top:12px;
+}
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#10213c99;
+ z-index:30;
+ justify-content:center;
+ align-items:center;
+ padding:15px;
+}
+.modal.show{display:flex}
+.modal-content{
+ background:white;
+ width:100%;
+ max-width:550px;
+ padding:25px;
+ border-radius:18px;
+ max-height:90vh;
+ overflow:auto;
+}
+.close{
+ float:right;
+ border:none;
+ background:#edf2f8;
+ padding:7px 12px;
+ border-radius:8px;
+}
+.modal-content h2{margin-bottom:20px}
+.toast{
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#142b4b;
+ color:white;
+ padding:13px 20px;
+ border-radius:10px;
+ display:none;
+ z-index:50;
+}
+.toast.show{display:block}
+@media(max-width:800px){
+ .hero{flex-direction:column;text-align:center}
+ .hero-icon{width:150px;height:150px;font-size:85px}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .search-area{grid-template-columns:1fr}
+ nav{gap:10px}
+ nav a{font-size:12px}
+}
+@media(max-width:550px){
+ header{padding:14px}
+ .logo{font-size:20px}
+ nav{display:none}
+ .stats{padding:15px 5%;gap:5px}
+ .stat h2{font-size:21px}
+ .stat p{font-size:11px}
+ .cards{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .hero{padding:50px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🔍 FIND IT</div>
+ <nav>
+  <a href="#home">Нүүр</a>
+  <a href="#listings">Зарууд</a>
+  <a href="#add">Зар нэмэх</a>
+  <a href="#about">Бидний тухай</a>
+ </nav>
+ <button class="btn" onclick="goAdd()">+ Зар нэмэх</button>
+</header>
+
+<section class="hero" id="home">
+ <div class="hero-content">
+  <h1>Алдсан зүйлээ<br><span>хамтдаа олъё!</span></h1>
+  <p>
+   Алдсан болон олсон эд зүйлсийн мэдээллийг
+   нэг дороос хайж, эзэнтэй нь холбогдоорой.
+  </p>
+  <button class="btn" onclick="goListings()">Зар хайх →</button>
+  <button class="secondary" onclick="goAdd()">Зар нийтлэх</button>
+ </div>
+ <div class="hero-icon">🔎</div>
+</section>
+
+<section class="stats">
+ <div class="stat">
+  <h2 id="total">0</h2>
+  <p>Нийт зар</p>
+ </div>
+ <div class="stat">
+  <h2 id="lostCount">0</h2>
+  <p>Алдсан зүйл</p>
+ </div>
+ <div class="stat">
+  <h2 id="foundCount">0</h2>
+  <p>Олсон зүйл</p>
+ </div>
+</section>
+
+<main class="container" id="listings">
+
+ <div class="section-title">
+  <div>
+   <h2>Эд зүйлс хайх</h2>
+   <p style="color:#718096;margin-top:7px">
+    Өөрийн хайж буй зүйлээ олоорой.
+   </p>
+  </div>
+ </div>
+
+ <div class="search-area">
+  <input class="field" id="search"
+   placeholder="🔎 Нэр, байршил, тайлбар...">
+  <select class="field" id="category">
+   <option value="">Бүх ангилал</option>
+   <option>Цахилгаан бараа</option>
+   <option>Бичиг баримт</option>
+   <option>Түлхүүр</option>
+   <option>Цүнх, түрийвч</option>
+   <option>Хувцас</option>
+   <option>Бусад</option>
+  </select>
+  <select class="field" id="sort">
+   <option value="new">Шинэ нь эхэндээ</option>
+   <option value="old">Хуучин нь эхэндээ</option>
+  </select>
+ </div>
+
+ <div class="tabs">
+  <button class="tab active" data-filter="all">Бүгд</button>
+  <button class="tab" data-filter="Алдсан">Алдсан</button>
+  <button class="tab" data-filter="Олсон">Олсон</button>
+  <button class="tab" data-filter="saved">Хадгалсан</button>
+ </div>
+
+ <div class="cards" id="cards"></div>
+
+</main>
+
+<section class="container" id="add">
+ <div class="section-title">
+  <h2>＋ Шинэ зар нийтлэх</h2>
+ </div>
+
+ <div class="form-box">
+  <form id="form">
+   <div class="form-grid">
+
+    <div class="form-group">
+     <label>Зарын төрөл</label>
+     <select class="field" id="type">
+      <option>Алдсан</option>
+      <option>Олсон</option>
+     </select>
+    </div>
+
+    <div class="form-group">
+     <label>Ангилал</label>
+     <select class="field" id="cat">
+      <option>Цахилгаан бараа</option>
+      <option>Бичиг баримт</option>
+      <option>Түлхүүр</option>
+      <option>Цүнх, түрийвч</option>
+      <option>Хувцас</option>
+      <option>Бусад</option>
+     </select>
+    </div>
+
+    <div class="form-group full">
+     <label>Эд зүйлийн нэр</label>
+     <input class="field" id="name"
+      placeholder="Жишээ: Хар түрийвч" required>
+    </div>
+
+    <div class="form-group full">
+     <label>Дэлгэрэнгүй тайлбар</label>
+     <textarea class="field" id="desc"
+      placeholder="Эд зүйлийн талаар бичнэ үү..." required></textarea>
+    </div>
+
+    <div class="form-group">
+     <label>Байршил</label>
+     <input class="field" id="place"
+      placeholder="Хаана алдсан/олсон?" required>
+    </div>
+
+    <div class="form-group">
+     <label>Огноо</label>
+     <input class="field" id="date" type="date" required>
+    </div>
+
+    <div class="form-group full">
+     <label>Холбоо барих мэдээлэл</label>
+     <input class="field" id="contact"
+      placeholder="И-мэйл эсвэл холбоо барих арга">
+    </div>
+
+    <div class="form-group full">
+     <label>Зураг оруулах</label>
+     <input class="field" id="photo" type="file" accept="image/*">
+    </div>
+
+   </div>
+
+   <button class="btn" type="submit">Зар нийтлэх →</button>
+  </form>
+ </div>
+</section>
+
+<footer id="about">
+ <h2>🔍 FIND IT</h2>
+ <p>Алдсан зүйлээ ол. Олсон зүйлээ эзэнд нь хүргэ.</p>
+ <p>© 2026 Find It. Бүх эрх хуулиар хамгаалагдсан.</p>
+</footer>
+
+<div class="modal" id="modal">
+ <div class="modal-content">
+  <button class="close" onclick="closeModal()">✕</button>
+  <div id="modalBody"></div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY="findit_pro_v1";
+
+const demo=[
+ {id:"d1",type:"Алдсан",name:"Хар түрийвч",
+ cat:"Цүнх, түрийвч",place:"Сүхбаатар дүүрэг",
+ desc:"Хар өнгийн түрийвч алдсан.",
+ date:"2026-12-15",emoji:"👛",contact:""},
+ {id:"d2",type:"Олсон",name:"Түлхүүрний багц",
+ cat:"Түлхүүр",place:"Улаанбаатар",
+ desc:"Түлхүүр олсон. Эзэн нь дэлгэрэнгүй таних мэдээллээр баталгаажуулна уу.",
+ date:"2026-12-14",emoji:"🔑",contact:""},
+ {id:"d3",type:"Алдсан",name:"Цагаан чихэвч",
+ cat:"Цахилгаан бараа",place:"Сургууль орчим",
+ desc:"Цагаан өнгийн чихэвч алдсан.",
+ date:"2026-12-13",emoji:"🎧",contact:""},
+ {id:"d4",type:"Олсон",name:"Ном",
+ cat:"Бусад",place:"Хотын төв",
+ desc:"Номын сангийн орчим ном олсон.",
+ date:"2026-12-12",emoji:"📚",contact:""}
+];
+
+let items=load();
+let saved=JSON.parse(localStorage.getItem("findit_saved")||"[]");
+let currentFilter="all";
+
+function load(){
+ try{return JSON.parse(localStorage.getItem(KEY)||"[]")}
+ catch(e){return []}
+}
+
+function save(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(items));
+  localStorage.setItem("findit_saved",JSON.stringify(saved));
+  return true;
+ }catch(e){
+  alert("Хадгалах багтаамж хүрэлцэхгүй байна.");
+  return false;
+ }
+}
+
+function allItems(){
+ return [...items,...demo];
+}
+
+function safe(s){
+ return String(s||"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function toast(msg){
+ const t=document.getElementById("toast");
+ t.textContent=msg;
+ t.classList.add("show");
+ setTimeout(()=>t.classList.remove("show"),2500);
+}
+
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const cat=document.getElementById("category").value;
+ const sort=document.getElementById("sort").value;
+
+ let list=allItems().filter(x=>{
+  const text=(x.name+" "+x.place+" "+x.desc+" "+x.cat).toLowerCase();
+  if(currentFilter==="saved"&&!saved.includes(x.id))return false;
+  if(currentFilter!=="all"&&currentFilter!=="saved"&&x.type!==currentFilter)return false;
+  return text.includes(q)&&(!cat||x.cat===cat);
+ });
+
+ list.sort((a,b)=>sort==="new"?b.date.localeCompare(a.date):a.date.localeCompare(b.date));
+
+ document.getElementById("total").textContent=allItems().length;
+ document.getElementById("lostCount").textContent=allItems().filter(x=>x.type==="Алдсан").length;
+ document.getElementById("foundCount").textContent=allItems().filter(x=>x.type==="Олсон").length;
+
+ const cards=document.getElementById("cards");
+
+ if(!list.length){
+  cards.innerHTML='<div class="empty">😔<br><br>Зар олдсонгүй.</div>';
+  return;
+ }
+
+ cards.innerHTML=list.map(x=>`
+ <div class="card">
+  <div class="card-img">
+   ${x.image?`<img src="${x.image}" alt="">`:x.emoji||"📦"}
+   <span class="tag ${x.type==="Алдсан"?"lost":"found"}">${x.type}</span>
+  </div>
+  <div class="card-content">
+   <h3>${safe(x.name)}</h3>
+   <p class="info">📂 ${safe(x.cat)}</p>
+   <p class="info">📍 ${safe(x.place)}</p>
+   <p class="description">${safe(x.desc)}</p>
+   <p class="info">📅 ${safe(x.date)}</p>
+   <div class="card-buttons">
+    <button class="detail-btn" onclick="details('${x.id}')">Дэлгэрэнгүй</button>
+    <button class="save-btn" onclick="toggleSave('${x.id}')">${saved.includes(x.id)?"❤️":"♡"}</button>
+   </div>
+  </div>
+ </div>
+ `).join("");
+}
+
+function toggleSave(id){
+ saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
+ save();
+ render();
+ toast("Хадгалсан зар шинэчлэгдлээ.");
+}
+
+function details(id){
+ const x=allItems().find(i=>i.id===id);
+ if(!x)return;
+
+ document.getElementById("modalBody").innerHTML=`
+  <h2>${safe(x.name)}</h2>
+  ${x.image?`<img src="${x.image}" style="width:100%;max-height:230px;object-fit:contain;border-radius:12px">`:"<div style='font-size:65px;text-align:center;padding:20px'>"+(x.emoji||"📦")+"</div>"}
+  <p class="info">Төрөл: ${safe(x.type)}</p>
+  <p class="info">Ангилал: ${safe(x.cat)}</p>
+  <p class="info">Байршил: ${safe(x.place)}</p>
+  <p class="info">Огноо: ${safe(x.date)}</p>
+  <p style="margin:15px 0">${safe(x.desc)}</p>
+  <p class="info">Холбоо барих: ${safe(x.contact||"Мэдээлэл оруулаагүй")}</p>
+  ${items.some(i=>i.id===x.id)?`
+  <button class="btn" onclick="editItem('${x.id}')">Засах</button>
+  <button class="btn" style="background:#dc5353" onclick="deleteItem('${x.id}')">Устгах</button>`:""}
+ `;
+ document.getElementById("modal").classList.add("show");
+}
+
+function closeModal(){
+ document.getElementById("modal").classList.remove("show");
+}
+
+function deleteItem(id){
+ if(!confirm("Энэ зарыг устгах уу?"))return;
+ items=items.filter(x=>x.id!==id);
+ saved=saved.filter(x=>x!==id);
+ save();
+ closeModal();
+ render();
+ toast("Зар устгагдлаа.");
+}
+
+function editItem(id){
+ const x=items.find(i=>i.id===id);
+ if(!x)return;
+ const name=prompt("Зарын нэр:",x.name);
+ if(name===null)return;
+ const place=prompt("Байршил:",x.place);
+ if(place===null)return;
+ const desc=prompt("Тайлбар:",x.desc);
+ if(desc===null)return;
+ x.name=name.trim();
+ x.place=place.trim();
+ x.desc=desc.trim();
+ save();
+ closeModal();
+ render();
+ toast("Зар шинэчлэгдлээ.");
+}
+
+function goAdd(){
+ document.getElementById("add").scrollIntoView({behavior:"smooth"});
+}
+function goListings(){
+ document.getElementById("listings").scrollIntoView({behavior:"smooth"});
+}
+
+document.querySelectorAll(".tab").forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  currentFilter=btn.dataset.filter;
+  render();
+ };
+});
+
+["search","category","sort"].forEach(id=>{
+ document.getElementById(id).addEventListener("input",render);
+});
+
+document.getElementById("form").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const file=document.getElementById("photo").files[0];
+ let image="";
+
+ if(file){
+  if(file.size>700000){
+   alert("Зураг 700KB-аас бага байх ёстой.");
+   return;
+  }
+  image=await new Promise(resolve=>{
+   const reader=new FileReader();
+   reader.onload=()=>resolve(reader.result);
+   reader.readAsDataURL(file);
+  });
+ }
+
+ const item={
+  id:"u"+Date.now(),
+  type:document.getElementById("type").value,
+  cat:document.getElementById("cat").value,
+  name:document.getElementById("name").value.trim(),
+  desc:document.getElementById("desc").value.trim(),
+  place:document.getElementById("place").value.trim(),
+  date:document.getElementById("date").value,
+  contact:document.getElementById("contact").value.trim(),
+  image:image,
+  emoji:"📦"
+ };
+
+ items.unshift(item);
+ if(!save()){
+  items.shift();
+  return;
+ }
+
+ e.target.reset();
+ render();
+ toast("Таны зар амжилттай нийтлэгдлээ!");
+ goListings();
+});
+
+document.getElementById("date").value=new Date().toISOString().slice(0,10);
+document.getElementById("modal").addEventListener("click",e=>{
+ if(e.target.id==="modal")closeModal();
+});
+
+render();
+</script>
+</body>
+</html>
